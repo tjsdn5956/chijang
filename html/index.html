@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>치장 저장소</title>
+</head>
+<body>
+    <!-- 메인 컨테이너 -->
+    <div id="container">
+        <header>
+            <h1>치장 관리</h1>
+            <div class="header-right">
+                <span class="equip-count"><span id="equipCount">0</span>/<span id="maxEquipCount">5</span></span>
+                <button class="btn-icon" id="btnSettings" title="설정">⚙</button>
+                <button class="btn-icon" id="btnClose" title="닫기">✕</button>
+            </div>
+        </header>
+
+        <section>
+            <div class="head">
+                <!-- 필터 탭 (전체, 착용중, 즐겨찾기) - 세그먼트 버튼 스타일 -->
+                <div class="filter-tabs" id="filterTabs">
+                    <div class="filter-tab active" data-filter="all">전체</div>
+                    <div class="filter-tab" data-filter="equipped">착용중 <span class="badge" id="equippedBadge">0</span></div>
+                    <div class="filter-tab" data-filter="favorites">즐겨찾기</div>
+                    <div class="filter-tab" data-filter="presets">세트</div>
+                </div>
+
+                <!-- 검색 + 카테고리 드롭다운 -->
+                <div class="search-row" id="searchRow">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="검색...">
+                    </div>
+                    <div class="category-dropdown" id="categoryDropdown">
+                        <button class="category-toggle" id="categoryToggle">
+                            <span>전체</span>
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m6 9 6 6 6-6"></path>
+                            </svg>
+                        </button>
+                        <div class="category-menu" id="categoryMenu">
+                            <div class="category-item active" data-category="all">전체</div>
+                            <!-- 카테고리는 JS에서 동적 생성 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 결과 카운트 -->
+                <div class="result-info">
+                    <span id="resultCount">0개 항목</span>
+                    <button class="btn-clear-all" id="btnClearAll">전체 해제</button>
+                </div>
+            </div>
+
+            <!-- 아이템 리스트 -->
+            <div class="item-list" id="itemList">
+                <!-- 동적 생성 -->
+            </div>
+        </section>
+
+        <footer class="panel-footer">
+            <span><kbd>ESC</kbd> 닫기</span>
+            <span><kbd>드래그</kbd> 회전</span>
+            <span><kbd>휠</kbd> 확대/축소</span>
+            <span><kbd>Shift+휠</kbd> 위/아래</span>
+        </footer>
+    </div>
+
+    <!-- 편집 패널 -->
+    <div id="editPanel">
+        <header>
+            <button class="btn-back" id="editBackBtn">←</button>
+            <h1 id="editTitle">위치 조정</h1>
+            <div class="header-right">
+                <button class="btn-icon" id="editCloseBtn" title="닫기">✕</button>
+            </div>
+        </header>
+
+        <div class="edit-content">
+            <!-- 부착 위치 -->
+            <div class="edit-field">
+                <label>부착 위치</label>
+                <div class="custom-select" id="slotSelectWrapper">
+                    <div class="custom-select-trigger" id="slotSelectTrigger">
+                        <span>머리#1</span>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </div>
+                    <div class="custom-select-options" id="slotSelectOptions"></div>
+                    <input type="hidden" id="slotSelect" value="">
+                </div>
+            </div>
+
+            <!-- 회전 순서 -->
+            <div class="edit-field">
+                <label>회전 순서</label>
+                <div class="custom-select" id="rotOrderSelectWrapper">
+                    <div class="custom-select-trigger" id="rotOrderSelectTrigger">
+                        <span>Y→Z→X</span>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </div>
+                    <div class="custom-select-options" id="rotOrderSelectOptions"></div>
+                    <input type="hidden" id="rotOrderSelect" value="">
+                </div>
+            </div>
+
+            <div class="edit-divider"></div>
+
+            <!-- 위치 슬라이더 -->
+            <div class="slider-section">
+                <div class="slider-section-title">위치 조정</div>
+                <div class="slider-row">
+                    <div class="slider-group">
+                        <label>상하</label>
+                        <input type="range" id="xPosSlider" min="-1" max="1" step="0.001" value="0">
+                        <input type="number" id="xPosValue" step="0.001" value="0">
+                    </div>
+                </div>
+                <div class="slider-row">
+                    <div class="slider-group">
+                        <label>전후</label>
+                        <input type="range" id="yPosSlider" min="-1" max="1" step="0.001" value="0">
+                        <input type="number" id="yPosValue" step="0.001" value="0">
+                    </div>
+                </div>
+                <div class="slider-row">
+                    <div class="slider-group">
+                        <label>좌우</label>
+                        <input type="range" id="zPosSlider" min="-1" max="1" step="0.001" value="0">
+                        <input type="number" id="zPosValue" step="0.001" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 회전 슬라이더 -->
+            <div class="slider-section">
+                <div class="slider-section-title">회전 조정</div>
+                <div class="slider-row">
+                    <div class="slider-group">
+                        <label>X</label>
+                        <input type="range" id="xRotSlider" min="-180" max="180" step="0.1" value="0">
+                        <input type="number" id="xRotValue" step="0.1" value="0">
+                    </div>
+                </div>
+                <div class="slider-row">
+                    <div class="slider-group">
+                        <label>Y</label>
+                        <input type="range" id="yRotSlider" min="-180" max="180" step="0.1" value="0">
+                        <input type="number" id="yRotValue" step="0.1" value="0">
+                    </div>
+                </div>
+                <div class="slider-row">
+                    <div class="slider-group">
+                        <label>Z</label>
+                        <input type="range" id="zRotSlider" min="-180" max="180" step="0.1" value="0">
+                        <input type="number" id="zRotValue" step="0.1" value="0">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="edit-actions">
+            <button class="btn-secondary" id="resetBtn">초기화</button>
+            <button class="btn-primary" id="saveBtn">저장</button>
+        </div>
+    </div>
+
+    <!-- 세트 저장 모달 -->
+    <div id="presetSaveModal" class="modal">
+        <div class="modal-backdrop" id="presetSaveBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">세트 저장</span>
+                <button class="btn-icon" id="presetSaveCancelBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="preset-save-info">현재 장착 상태를 세트로 저장합니다.</div>
+                <input type="text" id="presetNameInput" placeholder="세트 이름 입력..." maxlength="20">
+                <div class="preset-save-summary" id="presetSaveSummary"></div>
+            </div>
+            <div class="preset-modal-footer">
+                <button class="btn-secondary" id="presetSaveCancelBtn2">취소</button>
+                <button class="btn-primary" id="presetSaveConfirmBtn">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 설정 모달 -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">설정</span>
+                <button class="btn-icon" id="settingsCloseBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <span>빠른 해제 (Ctrl)</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="quickReleaseToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>빠른 잃기 (DELETE)</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="quickDropToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <span>모션 제거</span>
+                    <label class="toggle">
+                        <input type="checkbox" id="removeMotionToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-divider"></div>
+
+                <div class="setting-action">
+                    <span>장착된 치장 모두 해제</span>
+                    <button class="btn-danger" id="clearEquippedBtn">해제</button>
+                </div>
+                <div class="setting-action">
+                    <span>저장된 위치 초기화</span>
+                    <button class="btn-danger" id="clearPositionsBtn">삭제</button>
+                </div>
+                <div class="setting-action">
+                    <span>즐겨찾기 초기화</span>
+                    <button class="btn-danger" id="clearFavoritesBtn">삭제</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
