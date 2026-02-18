@@ -1,5 +1,5 @@
 vRP = Proxy.getInterface("vRP")
-DAserver = Tunnel.getInterface("DolphinAdornment", "DolphinAdornment")
+DAserver = Tunnel.getInterface("bubleAdornment", "bubleAdornment")
 
 -- 상태 변수
 local isMenuOpen = false
@@ -817,8 +817,8 @@ end, false)
 RegisterKeyMapping("치장", "치장 메뉴 열기", "keyboard", "o")
 
 -- 서버에서 플레이어 준비 완료 이벤트
-RegisterNetEvent("DolphinAdornment:playerReady")
-AddEventHandler("DolphinAdornment:playerReady", function()
+RegisterNetEvent("bubleAdornment:playerReady")
+AddEventHandler("bubleAdornment:playerReady", function()
     if isReady then return end
     isReady = true
 
@@ -951,7 +951,7 @@ end, false)
 -- 퀵슬롯 연동: 아이템 토글 장착/해제 (event 기반)
 -- export는 cross-runtime(lua53↔lua54)에서 Citizen.CreateThread가 스케줄링 안 되는 이슈 있음
 -- event는 각 리소스의 자체 런타임에서 핸들러가 실행되므로 Citizen.Wait 정상 동작
-AddEventHandler('DolphinAdornment:toggleEquip', function(itemName)
+AddEventHandler('bubleAdornment:toggleEquip', function(itemName)
     -- AddEventHandler 콜백은 coroutine이 아니므로 Citizen.Wait 사용 불가
     -- Citizen.CreateThread로 감싸서 yield 가능하게 처리
     Citizen.CreateThread(function()

@@ -1,5 +1,5 @@
 /**
- * DolphinAdornment - 치장 저장소 UI
+ * bubleAdornment - 치장 저장소 UI
  */
 
 (function() {
@@ -960,8 +960,8 @@
         setSliderValue('zRot', data.zRot);
 
         // 디버그: 설정 후 값 확인
-        console.log('[DolphinAdornment] openEditPanel - data:', JSON.stringify(data));
-        console.log('[DolphinAdornment] openEditPanel - after setSliderValue:',
+        console.log('[bubleAdornment] openEditPanel - data:', JSON.stringify(data));
+        console.log('[bubleAdornment] openEditPanel - after setSliderValue:',
             'xRot=' + getSliderValue('xRot'),
             'yRot=' + getSliderValue('yRot'),
             'zRot=' + getSliderValue('zRot'));
@@ -973,7 +973,7 @@
 
         // 초기 상태 동기화 - 제거 (편집 패널 열 때 불필요한 update 호출 방지)
         // 슬라이더를 조작할 때만 updatePreview()가 호출됨
-        console.log('[DolphinAdornment] openEditPanel complete - waiting for user input');
+        console.log('[bubleAdornment] openEditPanel complete - waiting for user input');
     }
 
     function closeEditPanel() {
@@ -1081,7 +1081,7 @@
         };
 
         // 디버그 로그
-        console.log('[DolphinAdornment] updatePreview: slotIndex=' + editingSlotIndex +
+        console.log('[bubleAdornment] updatePreview: slotIndex=' + editingSlotIndex +
             ', slot=' + position.slot +
             ', rot=(' + position.xRot + ', ' + position.yRot + ', ' + position.zRot + ')' +
             ', pos=(' + position.xPos + ', ' + position.yPos + ', ' + position.zPos + ')');
@@ -1351,7 +1351,7 @@
     // NUI 통신
     // ========================================
     function postNUI(action, data, callback) {
-        var resourceName = 'DolphinAdornment';
+        var resourceName = 'bubleAdornment';
         if (typeof GetParentResourceName === 'function') {
             resourceName = GetParentResourceName();
         }

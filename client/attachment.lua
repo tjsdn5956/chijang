@@ -1,7 +1,7 @@
 Attachment = {}
 
 -- Tunnel 인터페이스
-local DAserver = Tunnel.getInterface("DolphinAdornment", "DolphinAdornment")
+local DAserver = Tunnel.getInterface("bubleAdornment", "bubleAdornment")
 
 -- 현재 부착된 프롭들 { [slotIndex] = { object, networkId, itemName, ... } }
 local attachedProps = {}
@@ -470,8 +470,8 @@ end
 -- ============================================
 
 -- 디스커넥트한 플레이어의 치장 즉시 정리
-RegisterNetEvent("DolphinAdornment:cleanupDisconnectedPlayer")
-AddEventHandler("DolphinAdornment:cleanupDisconnectedPlayer", function(disconnectedServerId, objectNetIds)
+RegisterNetEvent("bubleAdornment:cleanupDisconnectedPlayer")
+AddEventHandler("bubleAdornment:cleanupDisconnectedPlayer", function(disconnectedServerId, objectNetIds)
     -- 비동기로 처리하여 메인 스레드 블로킹 방지
     Citizen.CreateThread(function()
         if not disconnectedServerId or disconnectedServerId == 0 then
@@ -553,7 +553,7 @@ AddEventHandler("DolphinAdornment:cleanupDisconnectedPlayer", function(disconnec
         end
 
         -- 디버그 로그
-        -- print("[DolphinAdornment] Cleaned " .. cleaned .. " adornments from disconnected player " .. disconnectedServerId)
+        -- print("[bubleAdornment] Cleaned " .. cleaned .. " adornments from disconnected player " .. disconnectedServerId)
     end)
 end)
 
@@ -611,7 +611,7 @@ Citizen.CreateThread(function()
 
         -- 디버그 로그 (개발용, 필요시 주석 해제)
         -- if cleaned > 0 then
-        --     print("[DolphinAdornment] Auto-cleanup: " .. cleaned .. " orphaned objects removed (checked " .. checked .. " objects)")
+        --     print("[bubleAdornment] Auto-cleanup: " .. cleaned .. " orphaned objects removed (checked " .. checked .. " objects)")
         -- end
 
         ::continue::

@@ -1,6 +1,6 @@
 KVP = {}
 
-local KVP_PREFIX = "DolphinAdornment:"
+local KVP_PREFIX = "bubleAdornment:"
 
 -- 장착된 치장 로드
 function KVP.loadEquipped()

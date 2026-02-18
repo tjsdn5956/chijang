@@ -1,7 +1,7 @@
 Chair = {}
 
 -- Tunnel 인터페이스
-local DAserver = Tunnel.getInterface("DolphinAdornment", "DolphinAdornment")
+local DAserver = Tunnel.getInterface("bubleAdornment", "bubleAdornment")
 
 -- 현재 앉아있는 의자 정보
 local currentChair = nil
@@ -294,7 +294,7 @@ Citizen.CreateThread(function()
         local sitting = currentChair ~= nil and currentChair.protectHungerThirst
         if sitting ~= lastState then
             lastState = sitting
-            TriggerServerEvent('DolphinAdornment:chairState', sitting)
+            TriggerServerEvent('bubleAdornment:chairState', sitting)
         end
     end
 end)
